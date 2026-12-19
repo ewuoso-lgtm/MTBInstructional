@@ -1,0 +1,20 @@
+[
+  {
+    "id": "video-essay",
+    "name": "Video essay",
+    "description": "Develop an evidence-based idea through narration, visuals, sound, and sequence.",
+    "modes": ["linguistic", "visual", "aural", "spatial"]
+  },
+  {
+    "id": "podcast",
+    "name": "Podcast",
+    "description": "Shape an audio experience through voice, pacing, sound, and audience-aware structure.",
+    "modes": ["linguistic", "aural", "gestural"]
+  },
+  {
+    "id": "infographic",
+    "name": "Infographic",
+    "description": "Make information legible through visual hierarchy, concise language, and spatial organization.",
+    "modes": ["linguistic", "visual", "spatial"]
+  }
+]
