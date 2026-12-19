@@ -1,0 +1,34 @@
+{
+  "id": "modes-and-affordances",
+  "title": "Modes and affordances",
+  "genre": "General",
+  "description": "Identify how communication choices support a project's purpose and audience.",
+  "objectives": [
+    "Name the central purpose and audience for a project.",
+    "Compare the affordances of at least two modes.",
+    "Explain one design choice using evidence from the project."
+  ],
+  "steps": [
+    {
+      "id": "identify-purpose",
+      "title": "1. Identify purpose and audience",
+      "instructions": "Describe what the project should help its audience understand, feel, or do.",
+      "hint": "Write one sentence about the audience and one sentence about the intended takeaway.",
+      "activity": "Choose a familiar project and identify its audience and purpose."
+    },
+    {
+      "id": "compare-modes",
+      "title": "2. Compare modes",
+      "instructions": "Choose two modes and consider what each makes easier or harder to communicate.",
+      "hint": "Consider emphasis, sequence, tone, access, and audience participation.",
+      "activity": "Make a two-column list of opportunities and constraints for each mode."
+    },
+    {
+      "id": "justify-choice",
+      "title": "3. Explain a design choice",
+      "instructions": "Connect one specific design choice to the purpose, audience, and mode.",
+      "hint": "Use the pattern: I chose ___ so that ___ for ___ because ___.",
+      "activity": "Draft a short rationale for one design choice."
+    }
+  ]
+}
