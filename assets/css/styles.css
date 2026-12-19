@@ -1,0 +1,8 @@
+/* Optional styles. Keep content readable without custom CSS. */
+:root {
+  --msh-plum: #2D1E4F;
+  --msh-coral: #FF6B5B;
+  --msh-teal: #1FA39A;
+  --msh-lavender: #F6F3FC;
+  --msh-ink: #1E1533;
+}
