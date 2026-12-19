@@ -1,4 +1,6 @@
-"""Entry point: page configuration and navigation only."""
+"""Entry point: page configuration, shared theme, and navigation."""
+from pathlib import Path
+
 import streamlit as st
 
 st.set_page_config(
@@ -7,6 +9,10 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded",
 )
+
+stylesheet = Path(__file__).parent / "assets" / "css" / "styles.css"
+if stylesheet.exists():
+    st.markdown(f"<style>{stylesheet.read_text(encoding='utf-8')}</style>", unsafe_allow_html=True)
 
 pages = [
     st.Page("pages/1_Home.py", title="Home", icon="🏠", default=True),
