@@ -1,8 +1,57 @@
-/* Optional styles. Keep content readable without custom CSS. */
+/* MTBInstructional visual identity: calm learning surfaces with confident accents. */
 :root {
-  --msh-plum: #2D1E4F;
-  --msh-coral: #FF6B5B;
-  --msh-teal: #1FA39A;
-  --msh-lavender: #F6F3FC;
-  --msh-ink: #1E1533;
+  --msh-ink: #252A31;
+  --msh-paper: #FCFBF8;
+  --msh-surface: #F3F0E8;
+  --msh-blue: #2D5B8C;
+  --msh-orange: #B94E2B;
+  --msh-gold: #8A6500;
+  --msh-border: #DED9CE;
+}
+
+.stApp {
+  background: var(--msh-paper);
+  color: var(--msh-ink);
+}
+
+.stApp h1, .stApp h2, .stApp h3 {
+  color: var(--msh-ink);
+}
+
+.stApp a {
+  color: var(--msh-blue);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+.stButton > button[kind="primary"] {
+  background: var(--msh-blue);
+  border-color: var(--msh-blue);
+  color: #FFFFFF;
+}
+
+.stButton > button[kind="primary"]:hover {
+  background: #23496F;
+  border-color: #23496F;
+  color: #FFFFFF;
+}
+
+.stButton > button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--msh-gold);
+  outline-offset: 2px;
+}
+
+div[data-testid="stVerticalBlockBorderWrapper"] {
+  border-color: var(--msh-border);
+  background: #FFFFFF;
+  border-radius: 0.8rem;
+}
+
+.stProgress > div > div > div > div {
+  background: var(--msh-blue);
+}
+
+hr {
+  border-color: var(--msh-border);
 }
