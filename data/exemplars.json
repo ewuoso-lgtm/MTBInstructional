@@ -1,0 +1,9 @@
+[
+  {
+    "id": "sample-video-essay",
+    "title": "Sample video essay model",
+    "genre": "Video essay",
+    "description": "Placeholder model description. Replace with a rights-cleared student or instructor exemplar.",
+    "look_fors": ["How the central claim is carried across narration and visuals", "How evidence is sourced and integrated", "How pacing supports the audience"]
+  }
+]
