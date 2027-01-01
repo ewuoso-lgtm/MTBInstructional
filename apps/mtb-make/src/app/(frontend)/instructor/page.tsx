@@ -13,10 +13,10 @@ export const metadata: Metadata = {
 }
 
 const kinds = [
-  { value: 'guide', label: 'Facilitation guide', number: '01' },
-  { value: 'rubric', label: 'Rubric', number: '02' },
-  { value: 'assessment', label: 'Classroom assessment', number: '03' },
-  { value: 'key', label: 'Answer key', number: '04' },
+  { value: 'guide', label: 'Facilitation guide' },
+  { value: 'rubric', label: 'Rubric' },
+  { value: 'assessment', label: 'Classroom assessment' },
+  { value: 'key', label: 'Answer key' },
 ] as const
 
 export default async function InstructorResourcesPage() {
@@ -33,6 +33,9 @@ export default async function InstructorResourcesPage() {
     pagination: false,
     sort: 'title',
   })
+  const resources = kinds.flatMap(kind =>
+    docs.filter(doc => doc.kind === kind.value).map(resource => ({ resource, label: kind.label })),
+  )
 
   return <main className="min-h-dvh bg-[#ececf3]">
     <div className="mx-auto min-h-dvh max-w-[430px] space-y-5 bg-[#f7f8fc] px-5 py-6 shadow-[0_0_60px_rgba(36,33,56,.12)]">
@@ -44,13 +47,13 @@ export default async function InstructorResourcesPage() {
       </header>
       <section aria-labelledby="toolkit">
         <h2 id="toolkit" className="mb-3 text-lg font-extrabold text-[#242138]">Teaching toolkit</h2>
-        {docs.length === 0 && <p className="rounded-2xl bg-white p-4 text-sm leading-6 text-slate-700 ring-1 ring-indigo-100">No teaching resources have been added yet.</p>}
+        {resources.length === 0 && <p className="rounded-2xl bg-white p-4 text-sm leading-6 text-slate-700 ring-1 ring-indigo-100">No teaching resources have been added yet.</p>}
         <div className="space-y-3">
-          {kinds.flatMap(kind => docs.filter(doc => doc.kind === kind.value).map(resource =>
+          {resources.map(({ resource, label }, index) =>
             <details key={resource.id} className="rounded-[22px] bg-white ring-1 ring-indigo-100">
               <summary className="flex min-h-11 cursor-pointer list-none items-start gap-3 rounded-[22px] p-4 text-[#242138] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 [&::-webkit-details-marker]:hidden">
-                <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#eeecff] text-sm font-extrabold text-[#302a72]">{kind.number}</span>
-                <span className="min-w-0 flex-1"><span className="block text-sm font-bold text-indigo-800">{kind.label}</span><span className="mt-0.5 block break-words text-base font-extrabold">{resource.title}</span></span>
+                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#eeecff] text-sm font-extrabold text-[#302a72]">{String(index + 1).padStart(2, '0')}</span>
+                <span className="min-w-0 flex-1"><span className="block text-sm font-bold text-indigo-800">{label}</span><span className="mt-0.5 block break-words text-base font-extrabold">{resource.title}</span></span>
                 <span aria-hidden="true" className="text-lg font-bold text-indigo-800">⌄</span>
               </summary>
               <div className="space-y-4 border-t border-indigo-100 px-4 pb-5 pt-4 text-sm leading-6 text-slate-700">
@@ -61,7 +64,7 @@ export default async function InstructorResourcesPage() {
                 </section>)}
               </div>
             </details>
-          ))}
+          )}
         </div>
       </section>
     </div>
