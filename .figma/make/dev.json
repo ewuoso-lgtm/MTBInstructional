@@ -1,0 +1,13 @@
+{
+  "installOn": [
+    "apps/mtb-make/package.json",
+    "apps/mtb-make/pnpm-lock.yaml",
+    "apps/mtb-make/pnpm-workspace.yaml"
+  ],
+  "restartOn": [
+    "apps/mtb-make/next.config.ts",
+    ".figma/make/site.json",
+    ".figma/make/favicon.png",
+    ".figma/make/social-image.png"
+  ]
+}

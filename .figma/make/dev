@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+"$(dirname -- "$0")/sync-mtb-make-settings"
+cd -- "$(dirname -- "$0")/../../apps/mtb-make"
+
+# Refresh the Payload admin import map when the managed backend is available.
+pnpm generate:importmap || echo '[dev] generate:importmap skipped; using the checked-in map'
+export NODE_OPTIONS="${NODE_OPTIONS:-} --no-deprecation"
+exec ./node_modules/.bin/next dev --hostname 0.0.0.0 --port "${PORT:-3000}"

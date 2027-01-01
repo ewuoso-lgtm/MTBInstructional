@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+"$(dirname -- "$0")/sync-mtb-make-settings"
+cd -- "$(dirname -- "$0")/../../apps/mtb-make"
+exec pnpm install --frozen-lockfile
