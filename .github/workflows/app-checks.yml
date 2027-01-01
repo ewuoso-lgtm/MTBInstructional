@@ -35,5 +35,6 @@ jobs:
       - run: pnpm --dir apps/mtb-make exec tsc --noEmit
       - run: pnpm --dir apps/mtb-make run build
         env:
+          FIGMA_EID: ${{ vars.FIGMA_EID }}
           NODE_ENV: production
           NEXT_TELEMETRY_DISABLED: '1'
