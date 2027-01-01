@@ -1,1 +1,39 @@
+name: App checks
 
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  streamlit:
+    name: Streamlit smoke tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.10'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+
+  tutor:
+    name: Tutor typecheck and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10.34.3'
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24.22.3'
+          cache: pnpm
+          cache-dependency-path: apps/mtb-make/pnpm-lock.yaml
+      - run: ./.figma/make/install
+      - run: pnpm --dir apps/mtb-make exec tsc --noEmit
+      - run: pnpm --dir apps/mtb-make run build
+        env:
+          NODE_ENV: production
+          NEXT_TELEMETRY_DISABLED: '1'

@@ -1,7 +1,23 @@
 # Multimodal Tutor Buddy — Figma Make app
 
-This Next.js/Payload app runs alongside the original Streamlit app. Streamlit's launch and setup instructions are unchanged in the repository root README.
+This Next.js/Payload tutor is the interactive companion to the [Streamlit instructional hub](../../README.md). It provides interactive lessons and quizzes, account-backed lesson progress, and instructor resources. It does not read Streamlit's sample data or share its session progress.
 
-Figma Make's lifecycle scripts live at the repository root under `.figma/make/`. They install and start this app for the Make preview. The app uses the Figma-managed Payload backend at runtime; the source tree does not include CMS records or credentials.
+## Run in Figma Make
 
-From the repository root, run `./.figma/make/install` to sync Make settings and install dependencies and `pnpm --dir apps/mtb-make exec tsc --noEmit` to check TypeScript. Use the Make preview for authentication and other backend-dependent flows.
+Open the connected Make project and use its preview. The [repository-level lifecycle scripts](../../.figma/make/) install dependencies and start the tutor from this directory. Figma supplies the managed Payload backend at runtime; the repository contains neither CMS records nor credentials.
+
+## Verify changes
+
+Use the Node and pnpm versions in the root [`.mise.toml`](../../.mise.toml). Run from the repository root:
+
+```sh
+./.figma/make/install
+pnpm --dir apps/mtb-make exec tsc --noEmit
+NODE_ENV=production pnpm --dir apps/mtb-make run build
+```
+
+The install script syncs Make site settings and installs from the tutor lockfile. Type checking and the production build don't verify the live backend. In the Make preview, check sign-in, lesson progress after reload, and instructor access when changes affect those flows.
+
+## Publish
+
+Publish the tutor from the connected Figma Make project so it uses the managed Payload runtime. After publishing, smoke-test the published URL separately from the Streamlit hub. Add a link from the hub only once the tutor has a stable published URL.
