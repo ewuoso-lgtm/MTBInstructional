@@ -163,6 +163,7 @@ export interface Config {
     folders: Folder;
     tags: Tag;
     'instructor-resources': InstructorResource;
+    'student-resources': StudentResource;
     'lesson-checkpoints': LessonCheckpoint;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -178,6 +179,7 @@ export interface Config {
     folders: FoldersSelect<false> | FoldersSelect<true>;
     tags: TagsSelect<false> | TagsSelect<true>;
     'instructor-resources': InstructorResourcesSelect<false> | InstructorResourcesSelect<true>;
+    'student-resources': StudentResourcesSelect<false> | StudentResourcesSelect<true>;
     'lesson-checkpoints': LessonCheckpointsSelect<false> | LessonCheckpointsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -488,6 +490,52 @@ export interface InstructorResource {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "student-resources".
+ */
+export interface StudentResource {
+  id: string;
+  title: string;
+  summary: string;
+  chartChoices?:
+    | {
+        chart: string;
+        purpose: string;
+        bestWhen: string;
+        watchOut: string;
+        id?: string | null;
+      }[]
+    | null;
+  checklist?:
+    | {
+        label: string;
+        question: string;
+        id?: string | null;
+      }[]
+    | null;
+  reference?: string | null;
+  createdBy?:
+    | ({
+        relationTo: 'admins';
+        value: string | Admin;
+      } | null)
+    | ({
+        relationTo: 'users';
+        value: string | User;
+      } | null);
+  updatedBy?:
+    | ({
+        relationTo: 'admins';
+        value: string | Admin;
+      } | null)
+    | ({
+        relationTo: 'users';
+        value: string | User;
+      } | null);
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "lesson-checkpoints".
  */
 export interface LessonCheckpoint {
@@ -562,6 +610,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'instructor-resources';
         value: string | InstructorResource;
+      } | null)
+    | ({
+        relationTo: 'student-resources';
+        value: string | StudentResource;
       } | null)
     | ({
         relationTo: 'lesson-checkpoints';
@@ -788,6 +840,35 @@ export interface InstructorResourcesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "student-resources_select".
+ */
+export interface StudentResourcesSelect<T extends boolean = true> {
+  title?: T;
+  summary?: T;
+  chartChoices?:
+    | T
+    | {
+        chart?: T;
+        purpose?: T;
+        bestWhen?: T;
+        watchOut?: T;
+        id?: T;
+      };
+  checklist?:
+    | T
+    | {
+        label?: T;
+        question?: T;
+        id?: T;
+      };
+  reference?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "lesson-checkpoints_select".
  */
 export interface LessonCheckpointsSelect<T extends boolean = true> {
@@ -881,7 +962,7 @@ export interface CollectionsWidget {
 export interface CollectionQueryWidget {
   data?: {
     title?: string | null;
-    relatedCollection: 'admins' | 'users' | 'media' | 'folders' | 'tags' | 'instructor-resources';
+    relatedCollection: 'admins' | 'users' | 'media' | 'folders' | 'tags' | 'instructor-resources' | 'student-resources';
     where?:
       | {
           [k: string]: unknown;
@@ -903,7 +984,8 @@ export interface CollectionQueryWidget {
  */
 export interface ActivityWidget {
   data?: {
-    excludedCollections?: ('admins' | 'users' | 'media' | 'folders' | 'tags' | 'instructor-resources')[] | null;
+    excludedCollections?:
+      ('admins' | 'users' | 'media' | 'folders' | 'tags' | 'instructor-resources' | 'student-resources')[] | null;
   };
   width: 'small' | 'medium' | 'large' | 'x-large' | 'full';
 }
