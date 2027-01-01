@@ -1,9 +1,12 @@
 """Home screen for the instructional learning hub."""
+import json
+from pathlib import Path
+from urllib.parse import urlsplit
+
 import streamlit as st
 
-from core.content_loader import load_tutor_url
 
-
+COMPANION_CONFIG = Path(__file__).resolve().parents[1] / "data" / "companion_links.json"
 DESTINATIONS = (
     ("Learning Pathways", "Explore genres and choose a starting point.", "pages/2_Learning_Pathways.py"),
     ("Guided Lessons", "Work through multimodal composing step by step.", "pages/3_Guided_Lessons.py"),
@@ -11,6 +14,22 @@ DESTINATIONS = (
     ("Practice Activities", "Apply what you’ve learned to your own composing.", "pages/5_Practice_Activities.py"),
     ("My Progress", "Review your progress in this Streamlit session.", "pages/6_My_Progress.py"),
 )
+
+
+def load_tutor_url():
+    """Read the optional companion URL without importing the lesson loaders."""
+    try:
+        settings = json.loads(COMPANION_CONFIG.read_text(encoding="utf-8"))
+        url = settings.get("tutor_url") if isinstance(settings, dict) else None
+        if not isinstance(url, str) or any(char.isspace() for char in url):
+            return None
+        parsed = urlsplit(url)
+        if parsed.scheme == "https" and parsed.hostname and parsed.username is None:
+            return url
+    except (OSError, ValueError):
+        # An unavailable or malformed optional config must not break the hub.
+        pass
+    return None
 
 
 def show_destination(title, description, page):
