@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "$0")/../.."
+
+destination=apps/mtb-make/.figma/make
+mkdir -p "$destination"
+cp .figma/make/site.json "$destination/site.json"
+for asset in favicon.png social-image.png; do
+  if [[ -f ".figma/make/$asset" ]]; then
+    cp ".figma/make/$asset" "$destination/$asset"
+  else
+    rm -f "$destination/$asset"
+  fi
+done
