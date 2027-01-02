@@ -68,6 +68,7 @@ function AuthForm({ view, setView }: { view: 'signup' | LoginView; setView: (vie
 
 export default function AuthScreen() {
   const [view, setView] = useState<AuthView>('welcome')
+  const [artworkFailed, setArtworkFailed] = useState(false)
 
   if (view === 'guest') {
     return (
@@ -88,8 +89,25 @@ export default function AuthScreen() {
       <div className="absolute -bottom-28 -left-24 h-64 w-64 rounded-full bg-[#17a779]/20 blur-3xl" />
       <div className="relative flex items-center gap-3"><div className="grid h-11 w-11 place-items-center rounded-[15px] bg-[#6759e8] shadow-[0_10px_25px_rgba(103,89,232,.35)]"><Mark size={22} /></div><div><p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#aaa2ff]">Multimodal</p><p className="text-sm font-extrabold">Tutor Buddy</p></div></div>
       <div className="relative flex flex-1 flex-col justify-center">
-        <div className="mb-6 mt-6 overflow-hidden rounded-[28px] bg-[#173e61] shadow-[0_22px_55px_rgba(0,0,0,.28)] ring-1 ring-white/10">
-          <Image src="/images/multimodal-tutor-buddy-logo.jpg" alt="Multimodal Tutor Buddy logo" width={1408} height={768} priority unoptimized sizes="382px" className="h-auto w-full" />
+        <div className="mx-auto mb-6 mt-6 grid aspect-[16/15] w-full max-w-64 place-items-center overflow-hidden rounded-[28px] bg-[#173e61] shadow-[0_22px_55px_rgba(0,0,0,.28)] ring-1 ring-white/10">
+          {artworkFailed ? (
+            <div className="grid justify-items-center gap-2 px-4 text-center text-sm font-bold">
+              <Mark size={32} />
+              <span>Instructional Activities and Games</span>
+            </div>
+          ) : (
+            <Image
+              src="/images/mtb-instructional-and-games.webp"
+              alt="Multimodal Tutor Buddy — Instructional Activities and Games"
+              width={768}
+              height={720}
+              fetchPriority="high"
+              loading="eager"
+              unoptimized
+              className="h-auto w-full"
+              onError={() => setArtworkFailed(true)}
+            />
+          )}
         </div>
         <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#aaa2ff]">Learn in every mode</p>
         <h1 className="mt-3 text-[38px] font-extrabold leading-[1.08] tracking-[-0.055em]">Think. Create.<br />Communicate.</h1>
