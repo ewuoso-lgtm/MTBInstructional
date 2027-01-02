@@ -9,6 +9,7 @@ import { Folders } from './collections/Folders'
 import { Tags } from './collections/Tags'
 import { Users } from './collections/Users'
 import { InstructorResources } from './collections/InstructorResources'
+import { StudentResources } from './collections/StudentResources'
 import { LessonCheckpoints } from './collections/LessonCheckpoints'
 
 const filename = fileURLToPath(import.meta.url)
@@ -33,7 +34,7 @@ export default buildFigmaConfig({
     fallbackLanguage: 'en',
     supportedLanguages: { 'en': adminLanguage },
   },
-  collections: [Admins, Users, Media, Folders, Tags, InstructorResources, LessonCheckpoints],
+  collections: [Admins, Users, Media, Folders, Tags, InstructorResources, StudentResources, LessonCheckpoints],
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },

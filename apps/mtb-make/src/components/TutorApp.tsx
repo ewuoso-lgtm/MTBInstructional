@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState, useTransition } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { logoutAction } from '@/app/(frontend)/auth-actions'
 import { genreQuizRounds } from '@/data/genreQuizData'
@@ -128,6 +129,15 @@ function InstructorResourcesLink() {
   return <a href="/instructor" className="flex min-h-11 items-center justify-between gap-3 rounded-xl bg-[#eeecff] px-4 py-3 text-sm font-extrabold text-[#302a72] hover:bg-indigo-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700"><span className="flex items-center gap-2"><Icon name="book" /> Instructor Resources</span><Icon name="chevron" /></a>
 }
 
+function StudentResourcesLink() {
+  return (
+    <Link href="/student-resources" className="flex min-h-11 items-center justify-between gap-3 rounded-xl bg-[#eeecff] px-4 py-3 text-sm font-extrabold text-[#302a72] hover:bg-indigo-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700">
+      <span className="flex items-center gap-2"><Icon name="book" /> Student Resources</span>
+      <Icon name="chevron" />
+    </Link>
+  )
+}
+
 function HomeScreen({ name, role, openLearn, openTutor, openCharts, openProfile, onLogout, isLoggingOut, openLesson, lessonProgress }: HomeAccountControls & { openLearn: () => void; openTutor: () => void; openCharts: () => void; openLesson: () => void; lessonProgress: number | null }) {
   return (
     <div className="pb-28">
@@ -158,6 +168,8 @@ function HomeScreen({ name, role, openLearn, openTutor, openCharts, openProfile,
         </section>
 
         <ChartLessonCard onOpen={openCharts} />
+
+        {role !== 'guest' && <StudentResourcesLink />}
 
         <section className="overflow-hidden rounded-[26px] bg-[#153f5c] p-5 text-white shadow-[0_16px_35px_rgba(21,63,92,.16)]">
           <div className="flex items-start justify-between gap-4">
@@ -226,6 +238,7 @@ function LearnScreen({ startQuiz, openCharts, role }: { startQuiz: (pack: QuizPa
   return <div className="px-5 pb-28 pt-7">
     <div className="flex flex-wrap items-center gap-2"><p className="eyebrow">Your learning space</p><AccountRoleBadge role={role} /></div><h1 className="text-[30px] font-extrabold tracking-[-0.04em] text-slate-900">Explore lessons</h1>
     {role === 'instructor' && <div className="mt-4"><InstructorResourcesLink /></div>}
+    {role !== 'guest' && <div className="mt-4"><StudentResourcesLink /></div>}
     <div className="mt-6 flex gap-2 overflow-x-auto pb-2 scrollbar-none">{['All', 'Modes', 'Design', 'Rhetoric', 'Writing'].map(x => <button key={x} onClick={() => setFilter(x)} className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold transition ${filter === x ? 'bg-[#242138] text-white' : 'bg-white text-slate-500 ring-1 ring-slate-100'}`}>{x}</button>)}</div>
     {(filter === 'All' || filter === 'Design') && <div className="mt-4"><ChartLessonCard onOpen={openCharts} /></div>}
     <section className="mt-5 rounded-[26px] bg-gradient-to-br from-[#6d5eea] to-[#8476ef] p-5 text-white"><div className="flex items-start justify-between"><div><p className="text-[11px] font-bold uppercase tracking-widest text-white/60">Foundation Games</p><h2 className="mt-2 text-xl font-extrabold">Test your core knowledge</h2><p className="mt-1 text-xs font-medium text-white/70">5 rounds · 40 questions</p></div><div className="grid h-12 w-12 place-items-center rounded-2xl bg-white/15"><Icon name="target" size={25} /></div></div><button onClick={() => startQuiz('foundations')} className="mt-5 rounded-xl bg-white px-4 py-2.5 text-xs font-extrabold text-[#5f52d1] transition active:scale-95">Choose a round</button></section>
